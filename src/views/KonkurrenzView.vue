@@ -12,7 +12,7 @@ const idea = computed(() => state.ideas.find((i) => i.id === id.value));
 const alle = computed(() => competitorsOf(id.value));
 
 // Vorschläge für Bereich und Art; eigene Einträge sind jederzeit möglich.
-const BEREICHE_KI = ['Webseiten', 'Medien und Design', 'Apps und Tools', 'Büro-Unterstützung', 'App-Vorbild'];
+const BEREICHE_KI = ['Webseiten', 'Medien und Design', 'Apps und Tools', 'Office & Automatisierung', 'App-Vorbild'];
 const ARTEN = ['Agentur', 'Freelancer', 'Baukasten / Software', 'KI-Anbieter'];
 const bereiche = computed(() => {
   const eigene = alle.value.map((c) => c.area).filter(Boolean);
