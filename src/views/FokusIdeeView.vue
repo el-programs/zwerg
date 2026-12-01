@@ -11,6 +11,7 @@ import TaskList from '../components/TaskList.vue';
 import DecisionList from '../components/DecisionList.vue';
 import SteckbriefCard from '../components/SteckbriefCard.vue';
 import GliederText from '../components/GliederText.vue';
+import CommentThread from '../components/CommentThread.vue';
 import Icon from '../components/Icon.vue';
 
 const route = useRoute();
@@ -26,6 +27,7 @@ const rolle = computed(() => {
 });
 const gc = computed(() => stepSummary(id.value));
 const konkurrenz = computed(() => competitorsOf(id.value));
+const kommentare = computed(() => state.comments.filter((c) => c.idea_id === id.value).length);
 const kosten = computed(() => costTotals(id.value));
 const gcText = computed(() => {
   if (!gc.value.n) return 'Noch keine Prüfpunkte';
@@ -94,6 +96,11 @@ const feedbackAnzahl = computed(() => state.feedback.filter((f) => f.idea_id ===
     <section v-if="idea.description" class="stack">
       <div class="row"><h2 class="grow">Weitere Gedanken</h2><router-link :to="`/idee/${id}`" class="small more">bearbeiten</router-link></div>
       <GliederText :text="idea.description" />
+    </section>
+
+    <section class="stack">
+      <h2>Notizen und Kommentare<template v-if="kommentare"> ({{ kommentare }})</template></h2>
+      <CommentThread :idea-id="idea.id" />
     </section>
 
     <section class="stack">
